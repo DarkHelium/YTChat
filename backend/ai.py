@@ -28,7 +28,6 @@ async def ask_stream(
     transcript_window: str,
     current_time: float,
 ) -> AsyncGenerator[str, None]:
-    """Stream GPT-4o vision response chunks for a video question."""
 
     user_text = (
         f"Current timestamp: {_format_time(current_time)}\n\n"
@@ -54,9 +53,9 @@ async def ask_stream(
     ]
 
     stream = await client.chat.completions.create(
-        model="gpt-4o",
+        model="gpt-5.1-chat-latest",
         messages=messages,
-        max_tokens=300,
+        max_completion_tokens=300,
         stream=True,
     )
 
