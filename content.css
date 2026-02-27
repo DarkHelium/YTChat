@@ -145,19 +145,44 @@
   font-family: inherit;
   outline: none;
   transition: border-color 0.2s;
+  min-height: 20px;
+  max-height: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
 }
 
 #ytchat-input:focus {
   border-color: #666;
 }
 
-#ytchat-input:disabled {
+#ytchat-input.disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-#ytchat-input::placeholder {
+#ytchat-input:empty::before {
+  content: attr(data-placeholder);
   color: #777;
+  pointer-events: none;
+}
+
+.ytchat-timestamp {
+  background: #3a3a5c;
+  color: #a0a0ff;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-weight: 600;
+}
+
+.ytchat-timestamp.clickable {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.ytchat-timestamp.clickable:hover {
+  background: #4a4a7c;
+  text-decoration: underline;
 }
 
 #ytchat-send {

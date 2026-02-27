@@ -1,5 +1,4 @@
 const API_URL = "http://localhost:8000/api/chat";
-
 chrome.runtime.onMessage.addListener((msg, sender) => {
   if (msg.type !== "ASK" || !sender.tab) return;
 
